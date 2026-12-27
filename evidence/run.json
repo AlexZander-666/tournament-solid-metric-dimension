@@ -1,0 +1,92 @@
+{
+  "schema": "spark-local-lean-v1",
+  "host": "spark-8f40",
+  "arch": "aarch64",
+  "source_commit": "7463717b31d55526ea8df31be8c2112646bc1e30",
+  "source_repo": "AlexZander-666/tournament-solid-metric-dimension",
+  "clean_build": true,
+  "exit_code": 0,
+  "claims": [
+    {
+      "claim_id": "solid-explicit",
+      "proof_declaration": "Solid.result",
+      "canonical_declaration": "Solid.Claim",
+      "natural_statement": "For every integer n at least 3, the minimum solid-metric dimension m(n) of an n-vertex tournament satisfies log2(n)/log2(9) <= m(n) <= min(n, 2 ceil(log2(n))+3) <= 4 log2(n).",
+      "statement_hash": "2a3b29988a95b5da8ad8ea25ef8290ef14004633e18d48bd0023ad8c93d7a7b3",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_file": "lean/Theorem.lean"
+    },
+    {
+      "claim_id": "solid-growth",
+      "proof_declaration": "Solid.growth",
+      "canonical_declaration": "Solid.Growth",
+      "natural_statement": "There are real constants 0 < c <= C such that for all integers n at least 3, c log2(n) <= m(n) <= C log2(n), where m is the minimum solid-metric dimension over all tournaments of order n.",
+      "statement_hash": "83e903278fcfcd4087605166919a0abe359cdc911afb750e45bc23525896e68c",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_file": "lean/Theorem.lean"
+    }
+  ],
+  "project_source_sha256": {
+    ".gitignore": "d8212dc589b8bcfe3b470e410bdf3c7e81d1ddf08c13b77ca8f272d31f89f3bc",
+    "CITATION.cff": "1a09a02b2df660c963dadff941148f6171302dc39e58c962f681418309378bca",
+    "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "REPRODUCE.md": "bfe8fe8c2ccad1fd67d05b12b04e489826652b01d9fe81c19fb2ca4020087170",
+    "RIGHTS.md": "e9399b89ab377b8ee9d4785710c79dba14fb036655a04ae016794bc88854bb09",
+    "audit_types.py": "44ddf85235986b8ec5c964392b8b42e92a9c20072602fdf252aedb6c973bee7d",
+    "lean/Base.lean": "6bb10981d1dfbf514b57fc82035e5e1f5c2c5e8e604202e6d1dddd68c88b85cf",
+    "lean/Bound.lean": "3c2a17f23290cc032dd27844c12ca691768240565238e35dd35343ef99f65e39",
+    "lean/Count.lean": "352c6f720c5c090d2c39eb1c70bf9bd5ed0420fc545f254bf1c7f8ccdcbc1062",
+    "lean/Defs.lean": "d493394ee5ad370814a165f91e806a2776b63fccd437720d84f0daa662b1d20b",
+    "lean/Logs.lean": "2f20e63ef13901f890d0bf2d4f205a69a158c371235f0fdf930ccfc2e4e816ed",
+    "lean/Minima.lean": "22826f3ab995e9eb227a8f9605e6d9b57e2dfc25ad0f88df033cfab3c3bf2fc7",
+    "lean/Theorem.lean": "d97277a2835270e3830093c92e15714f5c4b3deb79879217a4c0cf7bfc2c7fe3",
+    "lean/Upper.lean": "03f342e06a06a561657b595953d1a361f379348901799d8e918a06692103b59c",
+    "lean/lake-manifest.json": "69f2a65d33035f50f0bfa6d15e887f26e3cd5d0f8dcef1cc1e8022ee9fc4d08d",
+    "lean/lakefile.toml": "3cf9fbf752a6188361bbb7001620f67044e26785fa10ad207cb2d6e255cec1b7",
+    "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "tournament.pdf": "cb8f97327b75b906425ac6c7ce1c9b1c02e396848932015baa7aec518637d14b",
+    "tournament.tex": "06b92bff0cca42798054691e8225da30dec2c0be3732b62e90fcdadfaa9ac63e",
+    "verify.sh": "deb0701b5c2388c9e48c77000924487524e48353cf164c86895a894d62e8b95b"
+  },
+  "project_module_count": 8,
+  "local_replay_modules": [
+    "Base",
+    "Bound",
+    "Count",
+    "Defs",
+    "Logs",
+    "Minima",
+    "Theorem",
+    "Upper"
+  ],
+  "dependency_commits": {
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+    "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+    "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+    "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+    "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+    "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+    "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+    "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f"
+  },
+  "kernel_log": "evidence/kernel.log",
+  "kernel_log_sha256": "b0844ab15ac4411ed2f564f0f1df9856a0667d164ce8a8c7867e857385af9e7e",
+  "build_log_sha256": "f994c1996e2a8b4bc1bfd9b26f95f5cc6d66cb0605a72bc427db8c0b42f9dd55",
+  "external_computational_certificate": {
+    "status": "PASS",
+    "depends_on_external_certificate": false,
+    "reason": "The Lean proofs use no external computation or finite verification logs."
+  },
+  "command": "bash verify.sh",
+  "cache": "Pinned dependencies only. All eight original modules rebuilt.",
+  "target_repository_status": "proposed destination only, no remote verification claimed"
+}

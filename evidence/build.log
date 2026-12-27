@@ -1,0 +1,244 @@
+Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Lake version 5.0.0-src+819816b (Lean version 4.33.1)
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+plausible b7eb3304aeae834b12dda98993a37f6a41f6f0bb
+LeanSearchClient 5f4d51b81cbd3f6b32b156bfad9056621a040404
+importGraph 16f02aa7642864af59f1ff0e384a015994db9118
+proofwidgets 4be2e3d5087eeb272cf5a8853b8f9dd025ef5957
+aesop 3448c0bcc5ce01b2d1546e483ec3620e32df3d0e
+Qq 92c15be17b7caf78c2ad767ec40f89052d908d81
+batteries 4488d40d070b9700d4d5a6aa342f0d40c31b2a2d
+Cli 6130a47896ce867c6a4a55373441e59e565bad0f
+compile Defs
+compile Base
+compile Minima
+compile Logs
+compile Bound
+compile Count
+compile Upper
+compile Theorem
+@Solid.d_le : ∀ {V : Type} {T : V → V → Prop} {x y : V} {n : ℕ}, Solid.Walk T x y n → Solid.d T x y ≤ ↑n
+'Solid.d_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Solid.d_self : ∀ {V : Type} (T : V → V → Prop) (x : V), Solid.d T x x = 0
+'Solid.d_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Solid.d_walk : ∀ {V : Type} {T : V → V → Prop} {x y : V}, Solid.d T x y ≠ ⊤ → Solid.Walk T x y (Solid.d T x y).toNat
+'Solid.d_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Solid.d_pos : ∀ {V : Type} {x y : V} (T : V → V → Prop), x ≠ y → 0 < Solid.d T x y
+'Solid.d_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Solid.d_edge : ∀ {V : Type} {T : V → V → Prop} {x y : V}, T x y → x ≠ y → Solid.d T x y = 1
+'Solid.d_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Solid.one_lt_d : ∀ {V : Type} {T : V → V → Prop} {x y : V}, x ≠ y → ¬T x y → 1 < Solid.d T x y
+'Solid.one_lt_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Solid.Walk.append : ∀ {V : Type} {T : V → V → Prop} {x y z : V} {n m : ℕ},
+  Solid.Walk T x y n → Solid.Walk T y z m → Solid.Walk T x z (n + m)
+'Solid.Walk.append' does not depend on any axioms
+@Solid.d_tri : ∀ {V : Type} (T : V → V → Prop) (x y z : V), Solid.d T x z ≤ Solid.d T x y + Solid.d T y z
+'Solid.d_tri' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Solid.resolves_iff : ∀ {V : Type} {T : V → V → Prop} {S : Finset V}, Solid.Resolves T S ↔ Solid.Strict T S
+'Solid.resolves_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Solid.bound_singleton_counterexample : ∃ T S x,
+  Solid.Tournament T ∧ Solid.Strict T S ∧ x ∉ S ∧ ¬(3 ≤ S.card ∧ ∀ s ∈ S, Solid.d T s x ≤ ↑(2 * S.card - 3))
+'Solid.bound_singleton_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Solid.ReachesIn : {V : Type} → (V → V → Prop) → Finset V → V → V → Prop
+def Solid.ReachesIn : {V : Type} → (V → V → Prop) → Finset V → V → V → Prop :=
+fun {V} T S a b => ∀ (P : V → Prop), P a → (∀ (u : V), P u → ∀ v ∈ S, T u v → P v) → P b
+'Solid.ReachesIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Solid.common_target : ∀ {V : Type} {T : V → V → Prop} {S : Finset V},
+  Solid.Tournament T → S.Nonempty → ∃ c ∈ S, ∀ s ∈ S, Solid.ReachesIn T S s c
+'Solid.common_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Solid.reaches_bound : ∀ {V : Type} {T : V → V → Prop} {S : Finset V} {a b : V},
+  Solid.Tournament T → a ∈ S → Solid.ReachesIn T S a b → Solid.d T a b ≤ ↑(S.card - 1)
+'Solid.reaches_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Solid.bound_of_nonempty : ∀ {V : Type} {T : V → V → Prop} {S : Finset V},
+  Solid.Tournament T →
+    Solid.Strict T S → ∀ {x : V}, x ∉ S → S.Nonempty → 3 ≤ S.card ∧ ∀ s ∈ S, Solid.d T s x ≤ ↑(2 * S.card - 3)
+'Solid.bound_of_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Solid.bound_of_nontrivial : ∀ {V : Type} [Nontrivial V] {T : V → V → Prop} {S : Finset V},
+  Solid.Tournament T → Solid.Strict T S → ∀ {x : V}, x ∉ S → 3 ≤ S.card ∧ ∀ s ∈ S, Solid.d T s x ≤ ↑(2 * S.card - 3)
+'Solid.bound_of_nontrivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Solid.bound_failure_iff : ∀ {V : Type} [inst : Fintype V] {T : V → V → Prop} {S : Finset V},
+  Solid.Tournament T →
+    Solid.Strict T S →
+      ∀ {x : V}, x ∉ S → (¬(3 ≤ S.card ∧ ∀ s ∈ S, Solid.d T s x ≤ ↑(2 * S.card - 3)) ↔ Fintype.card V = 1 ∧ S = ∅)
+'Solid.bound_failure_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Solid.outSet : {V : Type} → [Fintype V] → (V → V → Prop) → V → Finset V
+def Solid.outSet : {V : Type} → [Fintype V] → (V → V → Prop) → V → Finset V :=
+fun {V} [Fintype V] T x => Finset.filter (T x) Finset.univ
+'Solid.outSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Solid.mem_outSet : ∀ {V : Type} [inst : Fintype V] {T : V → V → Prop} {x y : V}, y ∈ Solid.outSet T x ↔ T x y
+'Solid.mem_outSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Solid.degree_two : ∀ {V : Type} [inst : Fintype V] {T : V → V → Prop},
+  Solid.Tournament T → ∀ (x y : V), (Solid.outSet T y).card ≤ (Solid.outSet T x).card → Solid.d T x y ≤ 2
+'Solid.degree_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Solid.prefix_count : ∀ {X I : Type} [inst : Fintype X] [inst_1 : Fintype I] (B : ℕ) (deg : X → ℕ) (a : X → I → ℕ),
+  (∀ (x : X) (i : I), a x i ≤ B) →
+    (∀ (x y : X), deg y ≤ deg x → ∀ (i : I), a y i ≤ a x i + 2) →
+      Function.Injective a → Fintype.card X ≤ (1 + Fintype.card I * B) * 3 ^ Fintype.card I
+'Solid.prefix_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Solid.count : ∀ {V : Type} [inst : Fintype V] {T : V → V → Prop} {S : Finset V},
+  Solid.Tournament T →
+    Solid.Strict T S →
+      (∀ x ∉ S, 3 ≤ S.card ∧ ∀ s ∈ S, Solid.d T s x ≤ ↑(2 * S.card - 3)) →
+        Fintype.card V ≤ S.card + (1 + S.card * (2 * S.card - 4)) * 3 ^ S.card
+'Solid.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Solid.Tournament : {V : Type} → (V → V → Prop) → Prop
+def Solid.Tournament : {V : Type} → (V → V → Prop) → Prop :=
+fun {V} T => (∀ (v : V), ¬T v v) ∧ ∀ (u v : V), u ≠ v → (T u v ↔ ¬T v u)
+'Solid.Tournament' does not depend on any axioms
+@Solid.Walk : {V : Type} → (V → V → Prop) → V → V → ℕ → Prop
+inductive Solid.Walk : {V : Type} → (V → V → Prop) → V → V → ℕ → Prop
+number of parameters: 3
+constructors:
+Solid.Walk.nil : ∀ {V : Type} {T : V → V → Prop} {x : V}, Solid.Walk T x x 0
+Solid.Walk.step : ∀ {V : Type} {T : V → V → Prop} {x y z : V} {n : ℕ},
+  Solid.Walk T x y n → T y z → Solid.Walk T x z (n + 1)
+'Solid.Walk' does not depend on any axioms
+@Solid.d : {V : Type} → (V → V → Prop) → V → V → ℕ∞
+def Solid.d : {V : Type} → (V → V → Prop) → V → V → ℕ∞ :=
+fun {V} T x y => InfSet.sInf {a | ∃ n, Solid.Walk T x y n ∧ a = ↑n}
+'Solid.d' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Solid.dSet : {V : Type} → (V → V → Prop) → V → Set V → ℕ∞
+def Solid.dSet : {V : Type} → (V → V → Prop) → V → Set V → ℕ∞ :=
+fun {V} T s X => ⨅ x, Solid.d T s ↑x
+'Solid.dSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Solid.Resolves : {V : Type} → (V → V → Prop) → Finset V → Prop
+def Solid.Resolves : {V : Type} → (V → V → Prop) → Finset V → Prop :=
+fun {V} T S => ∀ (v : V) (X : Set V), X.Nonempty → X ≠ {v} → ∃ s ∈ S, Solid.d T s v ≠ Solid.dSet T s X
+'Solid.Resolves' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Solid.Strict : {V : Type} → (V → V → Prop) → Finset V → Prop
+def Solid.Strict : {V : Type} → (V → V → Prop) → Finset V → Prop :=
+fun {V} T S => ∀ (u v : V), u ≠ v → ∃ s ∈ S, Solid.d T s u < Solid.d T s v
+'Solid.Strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Solid.beta : {V : Type} → (V → V → Prop) → ℕ
+def Solid.beta : {V : Type} → (V → V → Prop) → ℕ :=
+fun {V} T => InfSet.sInf {k | ∃ S, Solid.Resolves T S ∧ k = S.card}
+'Solid.beta' depends on axioms: [propext, Classical.choice, Quot.sound]
+Solid.m : ℕ → ℕ
+def Solid.m : ℕ → ℕ :=
+fun n => InfSet.sInf {k | ∃ T, Solid.Tournament T ∧ k = Solid.beta T}
+'Solid.m' depends on axioms: [propext, Classical.choice, Quot.sound]
+Solid.Target : ℕ → Prop
+def Solid.Target : ℕ → Prop :=
+fun n =>
+  Real.logb 2 ↑n / Real.logb 2 9 ≤ ↑(Solid.m n) ∧
+    Solid.m n ≤ Min.min n (2 * ⌈Real.logb 2 ↑n⌉₊ + 3) ∧ ↑(Min.min n (2 * ⌈Real.logb 2 ↑n⌉₊ + 3)) ≤ 4 * Real.logb 2 ↑n
+'Solid.Target' depends on axioms: [propext, Classical.choice, Quot.sound]
+Solid.log_lower : ∀ (n k : ℕ), 3 ≤ n → n ≤ 9 ^ k → Real.logb 2 ↑n / Real.logb 2 9 ≤ ↑k
+'Solid.log_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Solid.ceil_capacity : ∀ (n : ℕ), 3 ≤ n → n ≤ 2 ^ ⌈Real.logb 2 ↑n⌉₊
+'Solid.ceil_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Solid.log_upper : ∀ (n : ℕ), 3 ≤ n → ↑(Min.min n (2 * ⌈Real.logb 2 ↑n⌉₊ + 3)) ≤ 4 * Real.logb 2 ↑n
+'Solid.log_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Solid.full : ∀ {V : Type} [inst : Fintype V] (T : V → V → Prop), Solid.Resolves T Finset.univ
+'Solid.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Solid.beta_attained : ∀ {V : Type} [Fintype V] (T : V → V → Prop), ∃ S, Solid.Resolves T S ∧ Solid.beta T = S.card
+'Solid.beta_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Solid.beta_le : ∀ {V : Type} {T : V → V → Prop} {S : Finset V}, Solid.Resolves T S → Solid.beta T ≤ S.card
+'Solid.beta_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Solid.ordered : ∀ (n : ℕ), Solid.Tournament fun a b => a < b
+'Solid.ordered' depends on axioms: [propext]
+Solid.m_attained : ∀ (n : ℕ), ∃ T, Solid.Tournament T ∧ Solid.m n = Solid.beta T
+'Solid.m_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Solid.m_le : ∀ {n : ℕ} {T : Fin n → Fin n → Prop}, Solid.Tournament T → Solid.m n ≤ Solid.beta T
+'Solid.m_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Solid.m_le_order : ∀ (n : ℕ), Solid.m n ≤ n
+'Solid.m_le_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Solid.square_bound : ∀ (k : ℕ), 3 ≤ k → 2 * k ^ 2 ≤ 3 ^ k
+'Solid.square_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Solid.capacity_arith : ∀ (k : ℕ), 3 ≤ k → k + (1 + k * (2 * k - 4)) * 3 ^ k ≤ 9 ^ k
+'Solid.capacity_arith' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Solid.capacity : ∀ {V : Type} [inst : Fintype V] [Nontrivial V] {T : V → V → Prop} {S : Finset V},
+  Solid.Tournament T → Solid.Resolves T S → Fintype.card V ≤ 9 ^ S.card
+'Solid.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Solid.original : ∀ (n : ℕ), 3 ≤ n → Solid.Target n
+'Solid.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+Solid.Claim : Prop
+def Solid.Claim : Prop :=
+∀ (n : ℕ),
+  3 ≤ n →
+    Real.logb 2 ↑n / Real.logb 2 9 ≤ ↑(Solid.m n) ∧
+      Solid.m n ≤ Min.min n (2 * ⌈Real.logb 2 ↑n⌉₊ + 3) ∧ ↑(Min.min n (2 * ⌈Real.logb 2 ↑n⌉₊ + 3)) ≤ 4 * Real.logb 2 ↑n
+'Solid.Claim' depends on axioms: [propext, Classical.choice, Quot.sound]
+Solid.result : Solid.Claim
+'Solid.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+Solid.Growth : Prop
+def Solid.Growth : Prop :=
+∃ c C, 0 < c ∧ c ≤ C ∧ ∀ (n : ℕ), 3 ≤ n → c * Real.logb 2 ↑n ≤ ↑(Solid.m n) ∧ ↑(Solid.m n) ≤ C * Real.logb 2 ↑n
+'Solid.Growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Solid.growth : Solid.Growth
+'Solid.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Solid.Upper.join : {A B : Type} → (A → A → Prop) → (B → B → Prop) → (A → B → Prop) → A ⊕ B → A ⊕ B → Prop
+def Solid.Upper.join : {A B : Type} → (A → A → Prop) → (B → B → Prop) → (A → B → Prop) → A ⊕ B → A ⊕ B → Prop :=
+fun {A B} P Q C x x_1 =>
+  match x, x_1 with
+  | Sum.inl a, Sum.inl b => P a b
+  | Sum.inr a, Sum.inr b => Q a b
+  | Sum.inl a, Sum.inr b => C a b
+  | Sum.inr b, Sum.inl a => ¬C a b
+'Solid.Upper.join' does not depend on any axioms
+@Solid.Upper.join_tournament : ∀ {A B : Type} {P : A → A → Prop} {Q : B → B → Prop},
+  Solid.Tournament P → Solid.Tournament Q → ∀ (C : A → B → Prop), Solid.Tournament (Solid.Upper.join P Q C)
+'Solid.Upper.join_tournament' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Solid.Upper.ordered : ∀ {A B : Type} [inst : LinearOrder B] (f : A → B),
+  Function.Injective f → Solid.Tournament fun x y => f x < f y
+'Solid.Upper.ordered' depends on axioms: [propext]
+Solid.Upper.Mark : ℕ → Type
+@[reducible] def Solid.Upper.Mark : ℕ → Type :=
+fun r => Fin 3 ⊕ Fin r × Fin 2
+'Solid.Upper.Mark' does not depend on any axioms
+Solid.Upper.Word : ℕ → Type
+@[reducible] def Solid.Upper.Word : ℕ → Type :=
+fun r => Fin r → Fin 2
+'Solid.Upper.Word' does not depend on any axioms
+Solid.Upper.cycle : Fin 3 → Fin 3 → Prop
+def Solid.Upper.cycle : Fin 3 → Fin 3 → Prop :=
+fun a b => b = a + 1
+'Solid.Upper.cycle' depends on axioms: [propext]
+Solid.Upper.cycle_tournament : Solid.Tournament Solid.Upper.cycle
+'Solid.Upper.cycle_tournament' depends on axioms: [propext]
+Solid.Upper.inside : (r : ℕ) → Solid.Upper.Mark r → Solid.Upper.Mark r → Prop
+def Solid.Upper.inside : (r : ℕ) → Solid.Upper.Mark r → Solid.Upper.Mark r → Prop :=
+fun r => Solid.Upper.join Solid.Upper.cycle (fun p q => toLex p < toLex q) fun x x_1 => False
+'Solid.Upper.inside' depends on axioms: [propext, Quot.sound]
+@Solid.Upper.selected : {r m : ℕ} → (Fin m ↪ Solid.Upper.Word r) → Solid.Upper.Mark r → Fin m → Prop
+def Solid.Upper.selected : {r m : ℕ} → (Fin m ↪ Solid.Upper.Word r) → Solid.Upper.Mark r → Fin m → Prop :=
+fun {r m} w x x_1 =>
+  match x, x_1 with
+  | Sum.inl val, x => True
+  | Sum.inr p, x => p.2 = w x p.1
+'Solid.Upper.selected' does not depend on any axioms
+@Solid.Upper.arc : {r m : ℕ} →
+  (Fin m ↪ Solid.Upper.Word r) → Solid.Upper.Mark r ⊕ Fin m → Solid.Upper.Mark r ⊕ Fin m → Prop
+def Solid.Upper.arc : {r m : ℕ} →
+  (Fin m ↪ Solid.Upper.Word r) → Solid.Upper.Mark r ⊕ Fin m → Solid.Upper.Mark r ⊕ Fin m → Prop :=
+fun {r m} w => Solid.Upper.join (Solid.Upper.inside r) (fun x y => toLex (w x) < toLex (w y)) (Solid.Upper.selected w)
+'Solid.Upper.arc' depends on axioms: [propext, Quot.sound]
+@Solid.Upper.arc_tournament : ∀ {r m : ℕ} (w : Fin m ↪ Solid.Upper.Word r), Solid.Tournament (Solid.Upper.arc w)
+'Solid.Upper.arc_tournament' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Solid.Upper.witness : ∀ {r m : ℕ} (w : Fin m ↪ Solid.Upper.Word r) (x : Fin m) (v : Solid.Upper.Mark r ⊕ Fin m),
+  Sum.inr x ≠ v → ∃ s, Sum.inl s ≠ v ∧ Solid.Upper.arc w (Sum.inl s) (Sum.inr x) ∧ ¬Solid.Upper.arc w (Sum.inl s) v
+'Solid.Upper.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Solid.Upper.card_mark : ∀ (r : ℕ), Fintype.card (Solid.Upper.Mark r) = 2 * r + 3
+'Solid.Upper.card_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Solid.Upper.realize : ∀ {r m n : ℕ} (w : Fin m ↪ Solid.Upper.Word r) (e : Solid.Upper.Mark r ⊕ Fin m ≃ Fin n),
+  ∃ T, Solid.Tournament T ∧ ∃ S, Solid.Strict T S ∧ S.card = 2 * r + 3
+'Solid.Upper.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+Solid.upper : ∀ (n r : ℕ),
+  2 * r + 3 < n → n ≤ 2 ^ r → ∃ T, Solid.Tournament T ∧ ∃ S, Solid.Strict T S ∧ S.card = 2 * r + 3
+'Solid.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+kernel Defs
+replaying Defs
+kernel Base
+replaying Base
+kernel Minima
+replaying Minima
+kernel Logs
+replaying Logs
+kernel Bound
+replaying Bound
+kernel Count
+replaying Count
+kernel Upper
+replaying Upper
+kernel Theorem
+replaying Theorem
