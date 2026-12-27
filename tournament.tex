@@ -1,0 +1,105 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={Bowen Zuo and Xiaojuan Luo},pdftitle={The minimum solid-metric dimension of tournaments grows logarithmically}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\lgx}{\log_2}
+\newcommand{\out}{\operatorname{deg}^{+}}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{3pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries The minimum solid-metric dimension of\\[4pt] tournaments grows logarithmically\par}
+\vspace{12pt}
+{\large Bowen Zuo and Xiaojuan Luo}\par
+East China University of Science and Technology\par
+{\small Correspondence to Xiaojuan Luo, \texttt{luoxj@ecust.edu.cn}}\par
+\end{center}
+\begin{abstract}
+For a tournament, a solid-resolving set distinguishes each vertex from every other nonempty vertex set by directed distances from the landmarks. We prove that the minimum number of landmarks over all tournaments of order $n$ is of order $\log n$. A counting argument uses a single ordering by outdegree to control all distance coordinates. An explicit construction uses a directed triangle and two landmarks per bit. Both estimates hold at every order $n\ge3$ and allow unreachable vertices.
+\end{abstract}
+
+\section{The question and the bounds}
+Let $T$ be an orientation of a complete graph. Write $d(s,v)$ for directed distance in the full tournament, with $d(s,s)=0$ and distance $\infty$ when $v$ cannot be reached from $s$. For nonempty $X$ put $d(s,X)=\min_{x\in X}d(s,x)$. Following Hakanen and Pavan \cite[Definition 1.1]{hp}, a set $S$ is \emph{solid-resolving} if, for every vertex $v$ and every nonempty $X\ne\{v\}$, some $s\in S$ satisfies $d(s,v)\ne d(s,X)$. In particular, $v$ may belong to $X$.
+
+Let $\beta(T)$ be the least size of such a set and put $m(n)=\min_{|V(T)|=n}\beta(T)$. Every finite order admits a transitive tournament. The whole vertex set always works, as the criterion below shows. Both minima are therefore attained.
+
+\begin{theorem}\label{main}
+For every integer $n\ge3$,
+\[
+ \frac{\lgx n}{\lgx 9}\le m(n)\le
+ \min\{n,2\lceil\lgx n\rceil+3\}\le 4\lgx n .
+\]
+\end{theorem}
+
+Hakanen and Pavan ask for a lower bound for arbitrary orders after Conjecture 3.4 and in Section 7 of \cite{hp}. The conjecture itself concerns orders 6 through 11. The TrureTuring project \cite{tt} reports the bounds $n\le4,6,10$ for solid-resolving sets of size $3,4,5$, respectively. Its analysis uses outside distance vectors and the strong components induced by landmarks. Our aim here is the growth rate at arbitrary orders. We leave the exact minimum and the spectrum of intermediate values open in general.
+
+\paragraph{Ordered pairs.}
+By \cite[Theorem 2.1]{hp}, solidity is equivalent to
+\begin{equation}\label{strict}
+ \forall u\ne v\quad \exists s\in S\qquad d(s,u)<d(s,v).
+\end{equation}
+Indeed, comparing $v$ with $\{u,v\}$ forces this strict inequality. Conversely choose $u\in X\setminus\{v\}$. Then $d(s,X)\le d(s,u)<d(s,v)$. This reasoning also covers infinite distances. Thus $S$ is nonempty for $n\ge3$, and distinct vertices have distinct distance vectors.
+\newpage
+\section{A uniform capacity bound}
+Fix a solid-resolving set $S$ of size $k$. We prove $n\le9^k$. This is immediate if $S=V(T)$, so suppose there is at least one outside vertex. We first obtain a finite range using paths inside the landmark set. The bound is deliberately loose. The forced-vertex criterion in \cite[Theorem 2.4]{hp} gives additional restrictions on outside vertices through their in-neighborhoods. We do not require sharp distance bounds here.
+
+\begin{lemma}\label{range}
+If $x\notin S$ then $k\ge3$ and $1\le d(s,x)\le 2k-3$ for every $s\in S$.
+\end{lemma}
+\begin{proof}
+There is a vertex $c$ of $T[S]$ reached by every landmark within $T[S]$. Indeed, distinct strong components have all arcs between them in one direction, since arcs in both directions would make them mutually reachable. The condensation is an acyclic tournament. Its sink receives arcs from all other components, so any vertex in that sink works.
+
+Apply \eqref{strict} to $(x,c)$ and call its witness $t$. A shortest path in $T[S]$ has no repeated vertex. Thus
+\[
+  1\le d(t,x)<d(t,c)\le k-1.
+\]
+In particular $t\ne c$, and $t\to c$ is impossible. Hence $c\to t$. Every landmark can reach $t$ in $T[S]$ via $c$, and after deleting repetitions this takes at most $k-1$ steps. Consequently $d(s,x)\le(k-1)+(k-2)$. All distances in the inequalities are measured in $T$.
+\end{proof}
+
+\begin{lemma}\label{count}
+There are at most $[1+k(2k-4)]3^k$ outside vertices.
+\end{lemma}
+\begin{proof}
+Use outdegrees in the full tournament. If $\out x\ge\out y$, then $d(x,y)\le2$. Otherwise $y\to x$, and $y$ beats every out-neighbor of $x$ since there is no two-step path from $x$ to $y$. This forces $\out y>\out x$.
+
+For each outside $x$ let $P_x$ consist of all outside vertices $z$ with $\out z\ge\out x$. These nonempty sets are nested and include all ties. For $s\in S$ put
+\[
+ p_s(x)=\min_{z\in P_x} d(s,z),\qquad e_s(x)=d(s,x)-p_s(x).
+\]
+A minimizer $z$ can reach $x$ in at most two steps. Thus $0\le e_s(x)\le2$. The minimizers can depend on $s$, but the prefixes $P_x$ are common to all coordinates.
+
+Encode $x$ by the integer $\sum_{s\in S}(p_s(x)-1)$ and the vector $(e_s(x))_{s\in S}$. By Lemma~\ref{range} the integer lies between $0$ and $k(2k-4)$. The vectors of minima are coordinatewise comparable by nesting, so equal sums force equal minima in every coordinate. Equal codes therefore force equal distance vectors and hence equal vertices. Counting codes proves the lemma.
+\end{proof}
+
+It follows that
+\[
+ n\le k+[1+k(2k-4)]3^k\le 2k^2\,3^k\le9^k .
+\]
+For the middle inequality use $k\le k3^k$. For the last, $2k^2\le3^k$ holds at $k=3$ and the ratio of consecutive squares is at most $16/9$ thereafter. Taking logarithms and minimizing proves the lower bound.
+\newpage
+\section{A construction at every order}
+Let $r=\lceil\lgx n\rceil$ and $K=2r+3$. For $n\le K$ use all vertices as landmarks. Otherwise let $S$ consist of a triple $G=\{g_0,g_1,g_2\}$ and the $r$ pairs $p_{i,0},p_{i,1}$ for $1\le i\le r$. Orient $G$ as a directed cycle in the displayed order. Direct every pair vertex towards all of $G$, and orient the edges among pair vertices in increasing lexicographic order of their indices.
+
+Assign the $n-K$ outside vertices distinct binary words $w(x)$ of length $r$, possible since $n-K\le2^r$. For $x$ outside, set
+\[
+ A_x=G\cup\{p_{i,w_i(x)}:1\le i\le r\}.
+\]
+Direct $s\to x$ precisely when $s\in A_x$, and reverse the other cross edges. Orient outside edges in increasing lexicographic order of the words. This defines a tournament on exactly $n$ vertices.
+
+We check \eqref{strict} in the resulting tournament. For a landmark $u$ take $s=u$, whether $v$ is inside or outside $S$. For distinct outside vertices $u,v$ the equal-sized sets $A_u,A_v$ differ. A landmark in $A_u\setminus A_v$ reaches $u$ in one step and has no arc to $v$. Reversing the pair uses the opposite difference.
+
+Finally let $u$ be outside and $v$ a landmark. If $v$ belongs to $G$, take its successor $s$ on the cycle. If $v$ is a pair vertex, take any $s\in G$. In both cases $v\to s\to u$, so $d(s,u)=1<d(s,v)$. In every comparison using distance one, the absence of a direct arc to the other vertex rules out equality even if paths through outside vertices shorten its distance.
+
+This proves $m(n)\le\min\{n,K\}$. For $n\ge6$ we have $n^2\ge36>2^5$, so $K\le2\lgx n+5\le4\lgx n$. For $3\le n\le5$ use $3^4>2^5$ to get $n\le5<4\lgx n$. This completes the proof of Theorem~\ref{main}.
+
+\paragraph{Verification.} The accompanying Lean 4 development proves the displayed inequalities in \texttt{Solid.result} and the quantification over common constants in \texttt{Solid.growth}. It measures distance by the infimum of directed walk lengths in the extended natural numbers. A shortest finite walk cannot repeat a vertex, since deleting the intervening circuit shortens it. No external computational certificate is needed.
+
+\paragraph{Contributions.} Bowen Zuo provided the ideas, decisions and methods and coordinated the research. Xiaojuan Luo supervised the research direction. AI assisted with coding, proof drafting and verification.
+
+\begin{thebibliography}{9}
+\bibitem{hp} A. Hakanen and Pavan P D, \emph{Solid-Resolving Sets on Directed Graphs}, \href{https://arxiv.org/abs/2610.35041v1}{arXiv:2610.35041v1}, 26 October 2026.
+\bibitem{tt} TrureTuring contributors, \emph{Tournament solid-metric lower bounds}, \href{https://github.com/the-omega-institute/trureturing/issues/22881}{issue 22881} and \href{https://github.com/the-omega-institute/trureturing/commit/4b562df32aa6883c210fc87aae173a1c481c19d1}{merged proof, commit 4b562df}, 3 November 2026.
+\end{thebibliography}
+\end{document}
